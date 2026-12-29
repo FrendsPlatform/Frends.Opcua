@@ -5,6 +5,7 @@
 ### Added
 
 - Added .NET 10 as a target framework alongside net8.0.
+- Bump dependencies to latest versions supporting .net 8.
 
 ## [1.1.0] - 2026-07-23
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.0] - 2026-12-29
+
+### Added
+
+- Added .NET 10 as a target framework alongside net8.0.
+
 ## [1.1.0] - 2026-07-23
 
 ### Fixed

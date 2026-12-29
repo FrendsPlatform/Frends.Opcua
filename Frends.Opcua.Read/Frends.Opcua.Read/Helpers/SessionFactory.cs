@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
@@ -162,10 +162,7 @@ internal static class SessionFactory
 
         return ext switch
         {
-            ".pfx" or ".p12" => new X509Certificate2(
-                connection.CertificatePath,
-                connection.CertificatePassword,
-                X509KeyStorageFlags.Exportable),
+            ".pfx" or ".p12" => LoadPkcs12(connection.CertificatePath, connection.CertificatePassword),
 
             ".der" or ".crt" => LoadDerWithPrivateKey(connection),
 
@@ -173,12 +170,30 @@ internal static class SessionFactory
         };
     }
 
+    private static X509Certificate2 LoadPkcs12(string path, string password)
+    {
+#if NET9_0_OR_GREATER
+        return X509CertificateLoader.LoadPkcs12FromFile(path, password, X509KeyStorageFlags.Exportable);
+#else
+        return new X509Certificate2(path, password, X509KeyStorageFlags.Exportable);
+#endif
+    }
+
+    private static X509Certificate2 LoadCertificateFile(string path)
+    {
+#if NET9_0_OR_GREATER
+        return X509CertificateLoader.LoadCertificateFromFile(path);
+#else
+        return new X509Certificate2(path);
+#endif
+    }
+
     private static X509Certificate2 LoadDerWithPrivateKey(Connection connection)
     {
         if (string.IsNullOrWhiteSpace(connection.PrivateKeyPath))
             throw new ArgumentException("PrivateKeyPath is required when using a DER/CRT certificate.");
 
-        var cert = new X509Certificate2(connection.CertificatePath);
+        var cert = LoadCertificateFile(connection.CertificatePath);
         var privateKey = RSA.Create();
         privateKey.ImportFromPem(File.ReadAllText(connection.PrivateKeyPath));
         return cert.CopyWithPrivateKey(privateKey);
@@ -194,10 +209,7 @@ internal static class SessionFactory
             if (!File.Exists(connection.ApplicationCertificatePath))
                 throw new FileNotFoundException("Application certificate file not found.", connection.ApplicationCertificatePath);
 
-            return new X509Certificate2(
-                connection.ApplicationCertificatePath,
-                connection.ApplicationCertificatePassword,
-                X509KeyStorageFlags.Exportable);
+            return LoadPkcs12(connection.ApplicationCertificatePath, connection.ApplicationCertificatePassword);
         }
 
         // No cert supplied — generate a temporary one for this run

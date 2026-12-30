@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using Frends.Opcua.Read.Attributes;
 using Frends.Opcua.Read.Enums;

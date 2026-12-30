@@ -2,7 +2,7 @@
 
 Task for reading data from OPCUA Server
 
-[![Read_build](https://github.com/FrendsPlatform/Frends.Opcua/actions/workflows/Read_test_on_main.yml/badge.svg)](https://github.com/FrendsPlatform/Frends.Opcua/actions/workflows/Read_test_on_main.yml)
+[![Read_build](https://github.com/FrendsPlatform/Frends.Opcua/actions/workflows/Read.yml/badge.svg)](https://github.com/FrendsPlatform/Frends.Opcua/actions/workflows/Read.yml)
 ![Coverage](https://app-github-custom-badges.azurewebsites.net/Badge?key=FrendsPlatform/Frends.Opcua/Frends.Opcua.Read|main)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 

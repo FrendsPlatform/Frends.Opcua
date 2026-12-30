@@ -1,4 +1,4 @@
-﻿namespace Frends.Opcua.Read.Enums;
+namespace Frends.Opcua.Read.Enums;
 
 public enum AuthenticationMode
 {

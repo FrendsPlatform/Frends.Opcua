@@ -1,4 +1,4 @@
-﻿namespace Frends.Opcua.Read.Definitions;
+namespace Frends.Opcua.Read.Definitions;
 
 /// <summary>
 /// Result of the task.

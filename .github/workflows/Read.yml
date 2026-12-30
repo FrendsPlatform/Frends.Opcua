@@ -29,5 +29,5 @@ jobs:
       workflow_mode: ${{ inputs.workflow_mode }}
       os: lin
       workdir: Frends.Opcua.Read
-      pretest_command: cd Frends.Opcua.Read.Tests; chmod 777 ./generate-certs.sh; ./generate-certs.sh; docker-compose up -d
+      pretest_command: cd Frends.Opcua.Read.Tests; chmod 777 ./generate-certs.sh; ./generate-certs.sh; docker compose up -d
     secrets: inherit

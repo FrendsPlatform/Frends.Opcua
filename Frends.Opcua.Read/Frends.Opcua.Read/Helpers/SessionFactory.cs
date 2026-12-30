@@ -30,7 +30,7 @@ internal static class SessionFactory
             : string.Empty;
         var serverUrl = $"opc.tcp://{connection.ServerName}:{connection.Port}{path}";
 
-        var endpointConfig = EndpointConfiguration.Create(config);
+        var endpointConfig = EndpointConfigurationExtensions.Create(config);
         endpointConfig.MaxMessageSize = 4194304;
         endpointConfig.MaxByteStringLength = 1048576;
         endpointConfig.MaxArrayLength = 65536;

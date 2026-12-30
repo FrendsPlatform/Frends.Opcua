@@ -1,4 +1,4 @@
-﻿namespace Frends.Opcua.Read.Enums;
+namespace Frends.Opcua.Read.Enums;
 
 /// <summary>
 /// Defines the cryptographic security algorithm suite used for securing OPC UA communication.

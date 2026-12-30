@@ -1,4 +1,4 @@
-﻿namespace Frends.Opcua.Read.Enums;
+namespace Frends.Opcua.Read.Enums;
 
 /// <summary>
 /// Defines how OPC UA messages are secured at the transport level.
